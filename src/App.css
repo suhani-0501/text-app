@@ -1,0 +1,296 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #A8D5D1;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.Container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 6px;
+}
+
+.Container_middle {
+  width: 100%;
+  min-height: calc(100vh - 24px);
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid black;
+  border-radius: 12px;
+  background-color: #D5EAE7;
+  box-shadow: 5px 5px 0 black;
+}
+
+/* Equal panels */
+.right,
+.left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 2px solid black;
+  border-radius: 8px;
+  background-color: #B8DCD7;
+}
+
+/* Matching navigation bars */
+.panel-nav {
+  width: 100%;
+  height: 90px;
+  flex-shrink: 0;
+  background-color: #795548;
+  border: 2px solid black;
+  border-radius: 8px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.panel-nav h2 {
+  color: white;
+  font-size: 21px;
+}
+
+/* Dropdowns inside right navigation */
+.dropdown-container {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.from,
+.to {
+  flex: 1;
+  max-width: 180px;
+  min-width: 0;
+}
+
+/* Dropdown container */
+.dropdown-container {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* Individual dropdowns */
+.from,
+.to {
+  flex: 1;
+  max-width: 180px;
+  min-width: 0;
+}
+
+/* Dropdown box */
+.dropdown-container select {
+  width: 100%;
+  padding: 12px 32px 12px 12px;
+  background-color: #EAF5F3;
+  color: #000000;
+  border: 2px solid black;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+/* Hover effect */
+.dropdown-container select:hover {
+  background-color: #FFFFFF;
+  border-color: #5D4037;
+}
+
+/* Focus effect */
+.dropdown-container select:focus {
+  background-color: #FFFFFF;
+  border-color: #5D4037;
+  box-shadow: 0 0 0 2px rgba(121, 85, 72, 0.2);
+}
+
+/* Dropdown options */
+.dropdown-container select option {
+  background-color: #FFFFFF;
+  color: #000000;
+  font-size: 14px;
+}
+
+/* Identical text areas */
+.text-imput,
+.translation-output {
+  width: 100%;
+  height: 320px;
+  min-height: 320px;
+  flex-shrink: 0;
+  padding: 15px;
+  background-color: white;
+  color: #222;
+  border: 2px solid black;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.text-imput {
+  resize: vertical;
+  outline: none;
+}
+
+.text-imput:focus {
+  border-color: #795548;
+}
+
+.translation-output {
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Bottom controls */
+.action-stats {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  min-height: 75px;
+}
+
+.button-Del {
+  flex: 1;
+  background-color: #795548;
+  color: white;
+  border: 2px solid black;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.stats-container {
+  flex: 2;
+  display: flex;
+  gap: 10px;
+}
+
+.stat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid black;
+  border-radius: 6px;
+  background-color: #EAF5F3;
+}
+
+.stat-box span {
+  font-size: 12px;
+  color: #555;
+}
+
+.stat-box strong {
+  font-size: 23px;
+}
+
+/* Translate button */
+.translation-header > button {
+  width: 100%;
+  min-height: 75px;
+  margin-top: 15px;
+  background-color: #795548;
+  color: white;
+  border: 2px solid black;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.button-Del:hover,
+.translation-header > button:hover {
+  background-color: #5D4037;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .Container_middle {
+    flex-direction: column;
+  }
+
+  .right,
+  .left {
+    width: 100%;
+  }
+
+  .text-imput,
+  .translation-output {
+    height: 300px;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 520px) {
+  .panel-nav {
+    height: auto;
+    min-height: 90px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panel-nav h2 {
+    text-align: center;
+  }
+
+  .dropdown-container {
+    width: 100%;
+  }
+
+  .action-stats {
+    flex-direction: column;
+  }
+
+  .button-Del {
+    min-height: 45px;
+  }
+
+  .stats-container {
+    min-height: 70px;
+  }
+}
+
+.translation-header > button {
+  width: 100%;
+  min-height: 65px;
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #795548;
+  color: black;
+  border: 2px solid black;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.translation-header > button:hover {
+  background-color: #5D4037;
+  transform: translateY(-2px);
+}
